@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>幸福緣手作概念館 - 互動導航式</title>
+    <link rel="stylesheet" href="style-nav.css">
+    <style>
+        /* 內聯 CSS 為了方便您快速發布拍照，實際教學會拆分到 style-nav.css */
+        body { font-family: 'Noto Sans CJK TC', sans-serif; margin: 0; padding-top: 60px; /* 為固定頂部導航留空間 */ background-color: #f8f8f8; color: #333; line-height: 1.7; }
+        header { background-color: #d68a5a; color: white; padding: 15px 20px; position: fixed; width: 100%; top: 0; left: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+        header h1 { font-size: 1.8em; margin: 0; }
+        header .tagline { font-size: 0.9em; margin-left: 20px; }
+        nav ul { list-style: none; padding: 0; margin: 0; display: flex; }
+        nav ul li { margin-left: 25px; }
+        nav ul li a { color: white; text-decoration: none; font-weight: bold; font-size: 1em; transition: opacity 0.3s ease; }
+        nav ul li a:hover { opacity: 0.8; }
+        main { max-width: 900px; margin: 20px auto; background-color: white; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); min-height: calc(100vh - 150px); /* 確保有足夠高度 */ padding: 30px; }
+        .content-display { display: none; /* 預設隱藏，通過JS控制顯示 */ }
+        .content-display.active { display: block; } /* 顯示選中的內容 */
+        .content-display h2 { color: #e0b090; font-size: 2.2em; margin-bottom: 20px; border-bottom: 2px solid #f0d9c5; padding-bottom: 10px; }
+        .content-display img { max-width: 100%; height: auto; border-radius: 8px; margin-bottom: 20px; }
+        .content-display p { font-size: 1.05em; color: #4a4a4a; }
+        #workshop .smart-mastermind { background-color: #fcf8f3; border: 1px solid #f0d9c5; padding: 25px; border-radius: 8px; margin-top: 20px; }
+        #workshop .smart-mastermind h3 { color: #d68a5a; margin-top: 0; font-size: 1.6em; }
+        #workshop .smart-mastermind input[type="text"] { width: calc(100% - 22px); padding: 10px; margin-bottom: 15px; border: 1px solid #e0b090; border-radius: 5px; font-size: 1em; }
+        #workshop .smart-mastermind button { background-color: #d68a5a; color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 1.1em; transition: background-color 0.3s ease; }
+        #workshop .smart-mastermind button:hover { background-color: #bb7245; }
+        footer { background-color: #e0b090; color: white; text-align: center; padding: 20px; margin-top: 30px; }
+        footer p { margin: 0; font-size: 0.85em; }
+        /* 基礎JS，用於切換內容，實際教學時會更完整 */
+        .nav-link { cursor: pointer; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>幸福緣手作概念館</h1>
+        <div class="tagline">天使校長：您的烘焙生活導航</div>
+        <nav>
+            <ul>
+                <li><a class="nav-link" data-target="inspiration">幸福感悟</a></li>
+                <li><a class="nav-link" data-target="moments">幸福剪影</a></li>
+                <li><a class="nav-link" data-target="science">烘焙科學</a></li>
+                <li><a class="nav-link" data-target="workshop">實踐工房</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div id="inspiration" class="content-display active">
+            <h2>幸福感悟</h2>
+            <img src="https://via.placeholder.com/800x450/f0d9c5/4a4a4a?text=擁抱烘焙的每一刻" alt="擁抱烘焙的每一刻">
+            <p>烘焙不僅是手作，更是對生活的深刻體悟。在這裡，分享那些觸動心弦的烘焙故事，讓心靈在麵粉與香氣中得到滋養。</p>
+        </div>
+
+        <div id="moments" class="content-display">
+            <h2>幸福剪影</h2>
+            <img src="https://via.placeholder.com/800x450/ffe0c7/333333?text=與家人共創的烘焙回憶" alt="與家人共創的烘焙回憶">
+            <p>捕捉與孩子、家人一同手作的歡樂時光。這些充滿笑聲的烘焙剪影，是我們共同創造的幸福記憶，也是您的親子早餐短影音的展現區。</p>
+        </div>
+
+        <div id="science" class="content-display">
+            <h2>烘焙科學</h2>
+            <img src="https://via.placeholder.com/800x450/c09f80/ffffff?text=解密烘焙的原理" alt="解密烘焙的原理">
+            <p>探索烘焙背後的科學原理，從麵粉的筋性到酵母的活性，深入淺出地講解，讓您在理解中提升烘焙技能。</p>
+        </div>
+
+        <div id="workshop" class="content-display">
+            <h2>實踐工房</h2>
+            <img src="https://via.placeholder.com/800x450/ececec/666666?text=動手做，享受豐收" alt="動手做，享受豐收">
+            <p>提供豐富的實作配方、烘焙工具推薦，以及解答您所有疑問的「幸福智多星」。</p>
+            <div class="smart-mastermind">
+                <h3>幸福智多星</h3>
+                <input type="text" placeholder="請輸入您的烘焙困擾（例如：吃麵包會漲氣）">
+                <button>尋找幸福對策</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>幸福緣手作概念館 &copy; 2026. 讓您的每一份手作，都充滿幸福。</p>
+    </footer>
+
+    <script>
+        // 基礎JS，用於點擊導航切換內容
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentDisplays = document.querySelectorAll('.content-display');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.dataset.target;
+
+                    contentDisplays.forEach(display => {
+                        display.classList.remove('active');
+                    });
+
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
